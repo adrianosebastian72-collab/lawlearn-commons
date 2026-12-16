@@ -1,4 +1,5 @@
 import { cleanText, makeExtractiveSummary, makeFlashcards, makeQuiz } from "/local-study.js";
+import { extractStudyFiles, validateStudyFiles } from "/study-upload.js";
 
 const $ = (id) => document.getElementById(id);
 const KEYS = { notes: "llc.notes.v1", tasks: "llc.tasks.v1", cards: "llc.cards.v1", subjects: "llc.subjects.v1" };
@@ -194,6 +195,39 @@ $("build-case").addEventListener("click", () => {
 });
 $("ai-case").addEventListener("click", () => runAIMaterialAction("caseBrief", caseBriefText(), "case-result", "case-content"));
 $("save-case").addEventListener("click", () => saveNote($("case-name").value.trim() || "Case brief", $("case-content").textContent));
+
+
+// Read PDFs and photos locally so free learners can make cards without typing.
+$("cards-files").addEventListener("change", async event => {
+  const input = event.target;
+  const status = $("cards-upload-status");
+  const validation = validateStudyFiles(input.files);
+  if (validation.error) {
+    status.textContent = validation.error;
+    toast(validation.error);
+    input.value = "";
+    return;
+  }
+  status.textContent = "Preparing your files. They are processed in this browser and are not uploaded.";
+  input.disabled = true;
+  try {
+    const extracted = await extractStudyFiles(validation.files, progress => {
+      const percent = Math.round((progress.progress || 0) * 100);
+      status.textContent = `${progress.stage || "Reading your files"}${percent ? ` · ${percent}%` : ""}`;
+    });
+    const material = $("cards-material");
+    const sourceText = `\n\n${extracted}`;
+    material.value = cleanText(material.value ? `${material.value}${sourceText}` : extracted);
+    status.textContent = "Text extracted. Check the text below, correct anything OCR misread, then generate your free flashcards.";
+    toast("Study material extracted. Check it before creating cards.");
+  } catch (error) {
+    status.textContent = error.message;
+    toast(error.message);
+  } finally {
+    input.disabled = false;
+    input.value = "";
+  }
+});
 
 // Flashcard generation and revision
 function displayFlashcard() {
