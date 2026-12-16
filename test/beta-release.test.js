@@ -21,6 +21,16 @@ test("beta privacy and tester guide are present", async () => {
   await access(path.join(publicDir, "_headers"));
 });
 
+test("free flashcard workspace accepts PDF and image uploads", async () => {
+  const html = await readFile(path.join(publicDir, "index.html"), "utf8");
+  const js = await readFile(path.join(publicDir, "app.js"), "utf8");
+  await access(path.join(publicDir, "study-upload.js"));
+  assert.ok(html.includes('id="cards-files"'));
+  assert.ok(html.includes('application/pdf'));
+  assert.ok(html.includes('image/jpeg'));
+  assert.ok(js.includes('extractStudyFiles'));
+});
+
 test("public beta does not include third-party AI credentials", async () => {
   const app = await readFile(path.join(publicDir, "app.js"), "utf8");
   assert.doesNotMatch(app, /ANTHROPIC_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|TOGETHER_API_KEY/);
