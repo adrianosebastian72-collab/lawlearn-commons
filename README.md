@@ -11,7 +11,8 @@ LawLearn Commons is an open-source legal learning workspace. This first public b
 - Responsive dashboard and editable subjects/modules.
 - Quick extractive summary: selects key sentences from text supplied by the learner. It is not a fact-checking or legal analysis service.
 - Case brief worksheet to organise facts, issues, outcome, reasoning, principles and exam relevance from the learner's own reading.
-- Local flashcards and simple recall quizzes based on text supplied by the learner. Review every question and answer against the original study material.
+- Free local flashcards and simple recall quizzes based on text supplied by the learner.
+- Flashcard input accepts selectable-text PDFs, scanned PDFs and JPG/PNG/WebP study photos. PDF text extraction and English OCR run in the learner's browser; no document is uploaded to LawLearn servers. OCR results should be checked, especially for handwriting.
 - Personal notebook, task planner, JSON export and clear-data control.
 - Directory of external South African legal information resources. Links open external sources; the application does not crawl or copy their content.
 
@@ -20,7 +21,7 @@ LawLearn Commons is an open-source legal learning workspace. This first public b
 - **AI is disabled.** No Claude, Gemini, Together, OpenAI or other model API is connected. No study material is sent to an AI provider.
 - No student accounts, passwords, shared workspaces, central database or cloud sync. Each learner's notes, subjects, flashcards and tasks are stored only in that learner's current browser using local storage.
 - Data does not move between devices or browsers. Use the export function to save a backup.
-- No automatic PDF extraction. Learners can paste selectable text or load a `.txt` / `.md` file.
+- PDF/photo flashcard extraction runs locally in the browser using PDF.js and Tesseract.js loaded from pinned public CDNs. Selected study files are not sent to LawLearn servers. First-time OCR may download the English recognition model. Scanned or handwritten text can be misread, so learners must review extracted text before generating cards.
 - No live legal research search, citation verification, legislation amendment tracking or completeness guarantee.
 - The public beta URL is not restricted to exactly 20 people. Invite 20 testers, but anyone who gets the public URL may open it. Do not treat it as a private portal.
 
