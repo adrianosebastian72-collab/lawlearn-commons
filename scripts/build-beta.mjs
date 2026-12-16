@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = path.join(root, "public");
 const output = path.join(root, "dist");
-const assets = ["index.html", "styles.css", "app.js", "local-study.js", "beta-guide.html", "privacy.html", "robots.txt", "_headers", "lawlearn-commons-source.zip"];
+const assets = ["index.html", "styles.css", "app.js", "local-study.js", "study-upload.js", "beta-guide.html", "privacy.html", "robots.txt", "_headers", "lawlearn-commons-source.zip"];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
